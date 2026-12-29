@@ -1,0 +1,48 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: document-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/document_db}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+storage:
+  # Supported: LOCAL (dev default), AZURE_BLOB (Azure Managed Identity), S3 (AWS IAM Role)
+  provider: ${STORAGE_PROVIDER:LOCAL}
+  local-dir: ${LOCAL_STORAGE_DIR:./uploads}
+
+azure:
+  storage:
+    account-url: ${AZURE_STORAGE_ACCOUNT_URL:}
+    connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
+    container: ${AZURE_STORAGE_CONTAINER:freight-documents}
+
+aws:
+  s3:
+    enabled: ${AWS_S3_ENABLED:false}
+    bucket: ${AWS_S3_BUCKET:freight-documents-bucket}
+    region: ${AWS_REGION:ap-southeast-1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
